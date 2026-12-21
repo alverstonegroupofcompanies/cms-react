@@ -614,78 +614,7 @@ export default function AsterNavbar() {
                   </div>
                 )}
               </div>
-            ) : (
-              <div className={`alv-dropdown-wrap ${activeDropdown === 'hub' ? 'open' : ''}`}>
-                <button
-                  type="button"
-                  className={`alv-hub-btn ${activeDropdown === 'hub' ? 'active' : ''}`}
-                  onClick={() => setActiveDropdown(activeDropdown === 'hub' ? null : 'hub')}
-                  aria-label="Digital Patient Hub"
-                  title="Digital Patient Services"
-                  id="aster-nav-launcher-btn"
-                >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M12 2L2 7l10 5 10-5-10-5z" />
-                    <path d="M2 17l10 5 10-5" />
-                    <path d="M2 12l10 5 10-5" />
-                  </svg>
-                  <span>Portals</span>
-                </button>
-
-                {activeDropdown === 'hub' && (
-                  <div className="alv-floating-menu alv-menu-hub">
-                    <div className="alv-menu-header">
-                      <div>
-                        <span className="alv-menu-kicker">Online Care Access</span>
-                        <h4 className="alv-menu-heading">Digital Patient Services</h4>
-                      </div>
-                    </div>
-
-                    <div className="alv-hub-list">
-                      <Link to="/patient/book" className="alv-hub-row" onClick={() => setActiveDropdown(null)}>
-                        <div className="alv-hub-icon">
-                          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                            <rect x="3" y="4" width="18" height="18" rx="2" />
-                            <line x1="16" y1="2" x2="16" y2="6" />
-                            <line x1="8" y1="2" x2="8" y2="6" />
-                            <line x1="3" y1="10" x2="21" y2="10" />
-                          </svg>
-                        </div>
-                        <div>
-                          <strong>Instant Slot Booking</strong>
-                          <span>Reserve consultation tokens online</span>
-                        </div>
-                      </Link>
-
-                      <Link to="/patient/lab-reports" className="alv-hub-row" onClick={() => setActiveDropdown(null)}>
-                        <div className="alv-hub-icon">
-                          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                            <path d="M10 2v7.31L4.36 19.46A2 2 0 0 0 6.09 22h11.82a2 2 0 0 0 1.73-2.54L14 9.31V2" />
-                            <line x1="8.5" y1="2" x2="15.5" y2="2" />
-                          </svg>
-                        </div>
-                        <div>
-                          <strong>Online Lab Reports</strong>
-                          <span>Download verified NABL test results</span>
-                        </div>
-                      </Link>
-
-                      <Link to="/patient/prescriptions" className="alv-hub-row" onClick={() => setActiveDropdown(null)}>
-                        <div className="alv-hub-icon">
-                          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                            <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z" />
-                          </svg>
-                        </div>
-                        <div>
-                          <strong>E-Prescriptions & Refills</strong>
-                          <span>View dosage schedules & pharmacy bills</span>
-                        </div>
-                      </Link>
-                    </div>
-                  </div>
-                )}
-              </div>
-            )}
+            ) : null}
 
             {/* Mobile Hamburger Button */}
             <button

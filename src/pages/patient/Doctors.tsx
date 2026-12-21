@@ -705,11 +705,11 @@ export default function DoctorsDirectory() {
               <div className="alv-review-card">
                 <div className="alv-review-stars">★★★★★</div>
                 <blockquote className="alv-review-quote">
-                  &ldquo;Finding a pediatrician who makes children smile while receiving vaccines is rare. Dr. Sarah Jenkins is gentle, patient, and thoroughly reassuring for nervous parents.&rdquo;
+                  &ldquo;Dr. Lisa Thomas made my dental treatment completely painless and reassuring. The clinic is modern, calm, and the digital token made everything seamless.&rdquo;
                 </blockquote>
                 <div className="alv-review-author">
-                  <strong>Anjali &amp; Vivek Nair</strong>
-                  <span>Pediatrics &amp; Child Care</span>
+                  <strong>Anjali Nair</strong>
+                  <span>Dental &amp; Oral Health</span>
                 </div>
               </div>
 

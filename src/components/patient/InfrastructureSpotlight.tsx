@@ -49,7 +49,7 @@ export const FACILITIES_DATA: FacilityItem[] = [
     tag: 'INTEGRATED CAMPUS',
     name: 'Alverstone Medcity Healthcare Campus',
     location: 'Chandanathope, Kollam · Central Campus',
-    image: '/images/patient-site-banner.jpg',
+    image: '/images/campus-overview.jpg',
     imageAlt: 'Alverstone Medcity Integrated Healthcare Campus Building in Chandanathope, Kollam',
     caption: 'Alverstone Medcity Modern Campus Building with Landscaped Grounds and Wide Ramps',
     gradient: 'linear-gradient(145deg, #fef08a 0%, #f97316 55%, #dc2626 100%)',

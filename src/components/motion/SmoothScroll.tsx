@@ -63,7 +63,8 @@ export default function SmoothScroll({ children, enabled = true }: SmoothScrollP
     }
 
     gsap.ticker.add(tickerCallback)
-    gsap.ticker.lagSmoothing(0)
+    // Use resilient lag smoothing (max 500ms, adjust 33ms) to prevent animation jumping or lag on initial load
+    gsap.ticker.lagSmoothing(500, 33)
 
     return () => {
       gsap.ticker.remove(tickerCallback)

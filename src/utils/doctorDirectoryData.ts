@@ -70,15 +70,6 @@ export const CLINIC_DEPARTMENTS: DepartmentMeta[] = [
       'Restoring pain-free joint mobility, managing musculoskeletal conditions, and personalized bone wellness programs.',
   },
   {
-    id: 'pediatrics',
-    name: 'Pediatrics & Child Wellness',
-    slug: 'pediatrics',
-    tagline: 'Neonatal care, child milestones, growth tracking & vaccinations',
-    icon: 'pediatrics',
-    description:
-      'Gentle, child-centered clinical care fostering healthy physical and emotional development from infancy through adolescence.',
-  },
-  {
     id: 'dental',
     name: 'Dental & Oral Health',
     slug: 'dental',
@@ -87,47 +78,29 @@ export const CLINIC_DEPARTMENTS: DepartmentMeta[] = [
     description:
       'Advanced painless dental restorations, orthodontics, teeth alignment, and oral hygiene management for all ages.',
   },
-  {
-    id: 'dermatology',
-    name: 'Dermatology & Skin Wellness',
-    slug: 'dermatology',
-    tagline: 'Clinical skincare, eczema, psoriasis, acne & allergy diagnosis',
-    icon: 'derma',
-    description:
-      'Evidence-based dermatological therapies treating complex skin conditions, allergies, and clinical cosmetic concerns.',
-  },
-  {
-    id: 'neurology',
-    name: 'Neurology & Neurosciences',
-    slug: 'neurology',
-    tagline: 'Headache management, neuropathy, stroke prevention & epilepsy',
-    icon: 'neuro',
-    description:
-      'Advanced neurological diagnostics, peripheral nerve assessments, and compassionate neurological care plans.',
-  },
 ]
 
 export const STATIC_DOCTORS: UnifiedDoctor[] = [
   {
     id: 'doc-sharma',
     dbId: 1,
-    slug: 'dr-sarah-sharma',
-    name: 'Dr. Sarah Sharma',
+    slug: 'dr-sarah-johnson',
+    name: 'Dr. Sarah Johnson',
     degree: 'MBBS, MD (General Medicine), DNB',
     departmentName: 'General & Internal Medicine',
     departmentSlug: 'general-medicine',
-    specialization: 'Senior Physician & Internist',
+    specialization: 'General Physician & Primary Care',
     experienceYears: 14,
     experience: '14+ Years Clinical Practice',
     image: '/images/doctors/doc-sharma-general.jpg',
     rating: 4.9,
     reviewsCount: 420,
     badge: 'Senior Consultant',
-    room: 'OPD Suite 102',
-    daysSummary: 'Mon – Sat',
+    room: 'OPD 101',
+    daysSummary: 'Mon – Fri',
     hoursSummary: '09:00 AM – 03:00 PM',
     lunchBreak: '01:00 PM – 02:00 PM',
-    bio: 'Dr. Sarah Sharma is a distinguished internal medicine specialist who has spent over 14 years providing attentive adult primary care. She focuses on metabolic balance, early chronic disease detection, and sustainable lifestyle modifications that prevent long-term complications.',
+    bio: 'Dr. Sarah Johnson is a distinguished internal medicine specialist who has spent over 14 years providing attentive adult primary care. She focuses on metabolic balance, early chronic disease detection, and sustainable lifestyle modifications that prevent long-term complications.',
     philosophy:
       'I believe in listening to the entire patient story rather than prescribing quick fixes. Thorough clinical assessment and patient education are the true foundations of enduring wellness.',
     specializations: [
@@ -136,7 +109,7 @@ export const STATIC_DOCTORS: UnifiedDoctor[] = [
       'Hypertension & Vascular Balance',
       'Infectious Fevers & Seasonal Illnesses',
       'Thyroid & Endocrine Screening',
-      'Executive Health Health Checks',
+      'Executive Health Checks',
     ],
     education: [
       'MBBS — Government Medical College, Trivandrum (Gold Medalist)',
@@ -381,7 +354,7 @@ export const STATIC_DOCTORS: UnifiedDoctor[] = [
     specialization: 'Senior Dental Surgeon & Endodontist',
     experienceYears: 10,
     experience: '10+ Years Clinical Practice',
-    image: '/images/doctors/doc-bennett-derma.jpg',
+    image: '/images/doctors/doc-sharma-general.jpg',
     rating: 4.9,
     reviewsCount: 260,
     badge: 'Dental Surgeon',
@@ -407,25 +380,25 @@ export const STATIC_DOCTORS: UnifiedDoctor[] = [
     consultationFee: 550,
   },
   {
-    id: 'doc-suresh',
+    id: 'doc-arjun-sharma',
     dbId: 9,
-    slug: 'dr-suresh-babu',
-    name: 'Dr. Suresh Babu',
+    slug: 'dr-arjun-sharma',
+    name: 'Dr. Arjun Sharma',
     degree: 'BDS, MDS (Orthodontics & Dentofacial Orthopedics)',
     departmentName: 'Dental & Oral Health',
     departmentSlug: 'dental',
     specialization: 'Orthodontist & Smile Architect',
     experienceYears: 14,
     experience: '14+ Years Clinical Practice',
-    image: '/images/doctors/doc-david-neuro.jpg',
+    image: '/images/doctors/doc-rajesh-internal.jpg',
     rating: 4.8,
     reviewsCount: 215,
     badge: 'Orthodontist',
-    room: 'Dental Suite 103',
+    room: 'OPD 205',
     daysSummary: 'Tue, Thu, Sat',
     hoursSummary: '10:00 AM – 04:00 PM',
     lunchBreak: '01:00 PM – 02:00 PM',
-    bio: 'Dr. Suresh Babu is an expert orthodontist specializing in clear aligners, ceramic braces, and pediatric jaw guidance. He helps children and adults achieve perfectly aligned, functional bites.',
+    bio: 'Dr. Arjun Sharma is an expert orthodontist specializing in clear aligners, ceramic braces, and pediatric jaw guidance. He helps children and adults achieve perfectly aligned, functional bites.',
     philosophy:
       'Proper alignment is not just about cosmetic beauty — it optimizes chewing mechanics, protects gums, and preserves natural teeth for decades to come.',
     specializations: [
@@ -441,114 +414,6 @@ export const STATIC_DOCTORS: UnifiedDoctor[] = [
     ],
     languages: ['English', 'Malayalam', 'Tamil'],
     consultationFee: 650,
-  },
-  {
-    id: 'doc-jenkins',
-    slug: 'dr-sarah-jenkins',
-    name: 'Dr. Sarah Jenkins',
-    degree: 'MBBS, DNB, FAAP (Pediatrics & Neonatology)',
-    departmentName: 'Pediatrics & Child Wellness',
-    departmentSlug: 'pediatrics',
-    specialization: 'Chief Pediatrician & Child Specialist',
-    experienceYears: 11,
-    experience: '11+ Years Clinical Practice',
-    image: '/images/doctors/doc-jenkins-pediatrics.jpg',
-    rating: 5.0,
-    reviewsCount: 460,
-    badge: 'Chief Pediatrician',
-    room: 'Pediatric Wing 108',
-    daysSummary: 'Mon – Fri',
-    hoursSummary: '09:00 AM – 02:00 PM',
-    lunchBreak: '01:00 PM – 02:00 PM',
-    bio: 'Dr. Sarah Jenkins creates a gentle, fear-free clinic space for children and parents. From newborn well-child evaluations to immunizations and pediatric respiratory allergies, her clinical focus is on child safety and warmth.',
-    philosophy:
-      'Children need more than medicine; they need patience, smiles, and an attentive ear that relieves anxiety for both the child and their parents.',
-    specializations: [
-      'Newborn & Infant Milestone Checks',
-      'IAP Recommended Child Vaccinations',
-      'Childhood Asthma & Allergic Bronchitis',
-      'Childhood Nutrition & Weight Tracking',
-      'Pediatric Acute Infections & Fever Clinic',
-    ],
-    education: [
-      'MBBS — Christian Medical College, Vellore',
-      'MD in Pediatrics — Lady Hardinge Medical College, New Delhi',
-      'Fellow of the American Academy of Pediatrics (FAAP)',
-    ],
-    languages: ['English', 'Malayalam', 'Hindi'],
-    consultationFee: 600,
-  },
-  {
-    id: 'doc-bennett',
-    slug: 'dr-a-bennett',
-    name: 'Dr. A. Bennett',
-    degree: 'MBBS, MD (Dermatology, Venereology & Leprosy)',
-    departmentName: 'Dermatology & Skin Wellness',
-    departmentSlug: 'dermatology',
-    specialization: 'Senior Consultant Dermatologist',
-    experienceYears: 15,
-    experience: '15+ Years Clinical Practice',
-    image: '/images/doctors/doc-bennett-derma.jpg',
-    rating: 4.9,
-    reviewsCount: 395,
-    badge: 'Senior Dermatologist',
-    room: 'Derma Suite 202',
-    daysSummary: 'Tue, Wed, Fri',
-    hoursSummary: '01:00 PM – 06:00 PM',
-    lunchBreak: '03:00 PM – 03:30 PM',
-    bio: 'Dr. A. Bennett provides evidence-based clinical dermatology, treating stubborn skin conditions including eczema, psoriasis, severe acne, fungal infections, and autoimmune hair loss.',
-    philosophy:
-      'Skin health reflects your internal biological harmony. We treat the underlying cause through scientific diagnostics, soothing topical therapies, and lifestyle care.',
-    specializations: [
-      'Atopic Dermatitis & Psoriasis Protocols',
-      'Acne & Post-Acne Scarring Restoration',
-      'Allergy Patch Testing & Eczema Relief',
-      'Hair Loss (Alopecia) & Scalp Health',
-      'Medical Dermatosurgery & Mole Screening',
-    ],
-    education: [
-      'MBBS — Government Medical College, Trivandrum',
-      'MD in Dermatology — Madras Medical College',
-      'International Fellowship in Dermatosurgery (Singapore)',
-    ],
-    languages: ['English', 'Malayalam'],
-    consultationFee: 700,
-  },
-  {
-    id: 'doc-david',
-    slug: 'dr-david-chen',
-    name: 'Dr. David Chen',
-    degree: 'MBBS, MD (Medicine), DM (Neurology)',
-    departmentName: 'Neurology & Neurosciences',
-    departmentSlug: 'neurology',
-    specialization: 'Consultant Neurologist',
-    experienceYears: 13,
-    experience: '13+ Years Clinical Practice',
-    image: '/images/doctors/doc-david-neuro.jpg',
-    rating: 4.9,
-    reviewsCount: 340,
-    badge: 'Consultant Neurologist',
-    room: 'Neuro Suite 210',
-    daysSummary: 'Mon, Tue, Thu',
-    hoursSummary: '10:00 AM – 04:00 PM',
-    lunchBreak: '01:00 PM – 02:00 PM',
-    bio: 'Dr. David Chen provides detailed neurological evaluations for chronic migraines, tension headaches, peripheral nerve disorders, tremors, memory changes, and post-stroke rehabilitation.',
-    philosophy:
-      'Neurology requires compassionate patience and methodical precision. We empower patients to take control of their neurological wellness with clarity and reassurance.',
-    specializations: [
-      'Refractory Migraine & Headache Protocols',
-      'Peripheral Neuropathy & Numbness',
-      'Stroke Prevention & Vascular Brain Health',
-      'Tremor, Parkinsonism & Movement Disorders',
-      'Epilepsy & Seizure Management',
-    ],
-    education: [
-      'MBBS — National University of Singapore',
-      'MD in General Medicine — PGI Chandigarh',
-      'DM in Neurology — NIMHANS, Bangalore',
-    ],
-    languages: ['English', 'Malayalam', 'Mandarin'],
-    consultationFee: 900,
   },
 ]
 
@@ -645,23 +510,14 @@ export function mapDbDoctorToUnified(dbDoc: Doctor): UnifiedDoctor {
 }
 
 /**
- * Combines database doctors with static doctors so that even if the DB has fewer doctors,
- * patients get a full department-wise hospital directory!
+ * Returns unified doctors strictly from the database.
+ * If the database has doctors, ONLY doctors added to the database are displayed.
  */
 export function mergeUnifiedDoctors(dbDoctors: Doctor[]): UnifiedDoctor[] {
-  if (!dbDoctors || dbDoctors.length === 0) {
-    return STATIC_DOCTORS
+  if (dbDoctors && dbDoctors.length > 0) {
+    return dbDoctors.map(mapDbDoctorToUnified)
   }
-
-  const mappedDb = dbDoctors.map(mapDbDoctorToUnified)
-  const mappedKeys = new Set(mappedDb.map((d) => normalizeDoctorKey(d.name)))
-
-  // Append any static doctors that are not yet in the DB (like Pediatrics, Derma, Neuro)
-  const additional = STATIC_DOCTORS.filter(
-    (s) => !mappedKeys.has(normalizeDoctorKey(s.name))
-  )
-
-  return [...mappedDb, ...additional]
+  return STATIC_DOCTORS
 }
 
 /**

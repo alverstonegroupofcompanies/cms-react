@@ -219,84 +219,87 @@ export default function SplitText({
 
       if (!targets.length) return
 
-      const mm = gsap.matchMedia()
-      mm.add(
-        {
-          isReduced: '(prefers-reduced-motion: reduce)',
-          isNormal: '(prefers-reduced-motion: no-preference)',
-        },
-        (context) => {
-          const { isReduced } = context.conditions as { isReduced: boolean }
+      // Synchronous reduced-motion check to prevent any frame lag
+      const isReduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      if (isReduced) {
+        targets.forEach((t) => {
+          t.style.opacity = '1'
+          t.style.transform = 'none'
+        })
+        return
+      }
 
-          if (isReduced) {
-            targets.forEach((t) => {
-              t.style.opacity = '1'
-              t.style.transform = 'none'
-            })
-            return
+      if (by === 'typewriter') {
+        gsap.fromTo(
+          targets,
+          { opacity: 0, y: 2 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: effDuration,
+            delay,
+            stagger: effStagger,
+            ease: 'none',
+            clearProps: 'transform',
+            scrollTrigger: {
+              trigger: el,
+              start: effStart,
+              toggleActions: ANIMATION_CONFIG.toggleActions,
+              once,
+            },
           }
-
-          if (by === 'typewriter') {
-            gsap.fromTo(
-              targets,
-              { opacity: 0, y: 3 },
-              {
-                opacity: 1,
-                y: 0,
-                duration: effDuration,
-                delay,
-                stagger: effStagger,
-                ease: 'none',
-                clearProps: 'transform',
-                scrollTrigger: {
-                  trigger: el,
-                  start: effStart,
-                  toggleActions: ANIMATION_CONFIG.toggleActions,
-                  once,
-                  invalidateOnRefresh: true,
-                },
-              }
-            )
-          } else if (by === 'chars') {
-            gsap.from(targets, {
-              opacity: 0,
-              y: effDistance,
-              rotateX: -30,
-              transformOrigin: '50% 100%',
-              duration: effDuration,
-              delay,
-              stagger: effStagger,
-              ease: 'power3.out',
-              clearProps: 'transform,opacity',
-              scrollTrigger: {
-                trigger: el,
-                start: effStart,
-                toggleActions: ANIMATION_CONFIG.toggleActions,
-                once,
-                invalidateOnRefresh: true,
-              },
-            })
-          } else {
-            // Words mode
-            gsap.from(targets, {
-              opacity: 0,
-              y: effDistance,
-              duration: effDuration,
-              delay,
-              stagger: effStagger,
-              ease: ANIMATION_CONFIG.ease,
-              clearProps: 'transform,opacity',
-              scrollTrigger: {
-                trigger: el,
-                start: effStart,
-                toggleActions: ANIMATION_CONFIG.toggleActions,
-                once,
-                invalidateOnRefresh: true,
-              },
-            })
+        )
+      } else if (by === 'chars') {
+        gsap.fromTo(
+          targets,
+          {
+            opacity: 0,
+            y: Math.min(effDistance, 12),
+            rotateX: -15,
+          },
+          {
+            opacity: 1,
+            y: 0,
+            rotateX: 0,
+            transformOrigin: '50% 100%',
+            duration: effDuration,
+            delay,
+            stagger: effStagger,
+            ease: ANIMATION_CONFIG.ease,
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: el,
+              start: effStart,
+              toggleActions: ANIMATION_CONFIG.toggleActions,
+              once,
+            },
           }
-        }
-      )
+        )
+      } else {
+        // Words mode - smooth, pleasant fluid rise with zero pre-visible flash
+        gsap.fromTo(
+          targets,
+          {
+            opacity: 0,
+            y: Math.min(effDistance, 14),
+          },
+          {
+            opacity: 1,
+            y: 0,
+            duration: effDuration,
+            delay: Math.min(delay, 0.08),
+            stagger: effStagger,
+            ease: ANIMATION_CONFIG.ease,
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: el,
+              start: effStart,
+              toggleActions: ANIMATION_CONFIG.toggleActions,
+              once,
+            },
+          }
+        )
+      }
     },
     {
       scope: containerRef,

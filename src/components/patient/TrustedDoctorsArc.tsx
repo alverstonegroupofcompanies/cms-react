@@ -1,5 +1,8 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react'
 import { Link } from 'react-router-dom'
+import { getDoctors } from '../../api/client'
+import type { Doctor } from '../../api/types'
+import { mapDbDoctorToUnified } from '../../utils/doctorDirectoryData'
 import Reveal from '../motion/Reveal'
 import SplitText from '../motion/SplitText'
 import AnimatedCounter from '../motion/AnimatedCounter'
@@ -24,8 +27,8 @@ export interface TrustedDoctor {
 
 export const TRUSTED_DOCTORS: TrustedDoctor[] = [
   {
-    id: 'doc-sharma',
-    name: 'Dr. Sarah Sharma',
+    id: '1',
+    name: 'Dr. Sarah Johnson',
     degree: 'MBBS, MD (General Medicine)',
     department: 'General & Internal Medicine',
     experienceYears: 14,
@@ -33,14 +36,14 @@ export const TRUSTED_DOCTORS: TrustedDoctor[] = [
     image: '/images/doctors/doc-sharma-general.jpg',
     rating: 4.9,
     reviewsCount: 420,
-    days: 'Mon – Sat · 09:00 AM – 03:00 PM',
-    room: 'OPD Suite 102',
+    days: 'Mon – Fri · 09:00 AM – 03:00 PM',
+    room: 'OPD 101',
     badge: 'Senior Physician',
     bio: 'Compassionate adult primary care with a focus on preventive wellness, chronic lifestyle care, and holistic treatment.',
     specializations: ['Preventive Health', 'Diabetes Care', 'Hypertension', 'Fever Clinic'],
   },
   {
-    id: 'doc-priya',
+    id: '4',
     name: 'Dr. Priya Sharma',
     degree: 'MD, DM (Cardiology), FACC',
     department: 'Cardiology & Heart Care',
@@ -49,91 +52,123 @@ export const TRUSTED_DOCTORS: TrustedDoctor[] = [
     image: '/images/doctors/doc-priya-cardiology.jpg',
     rating: 5.0,
     reviewsCount: 380,
-    days: 'Mon, Wed, Fri · 10:00 AM – 02:00 PM',
-    room: 'Cardio Suite 204',
+    days: 'Mon, Tue, Thu · 10:00 AM – 03:00 PM',
+    room: 'OPD 102',
     badge: 'Cardiologist',
     bio: 'Interventional cardiology specialist dedicated to non-invasive cardiac diagnostics, ECG analysis, and heart longevity.',
     specializations: ['Echocardiography', 'Heart Longevity', 'Arrhythmia', 'Cardiac Wellness'],
   },
   {
-    id: 'doc-rajesh',
+    id: '2',
+    name: 'Dr. Ananya Nair',
+    degree: 'MBBS, DNB (Family Medicine)',
+    department: 'General & Internal Medicine',
+    experienceYears: 10,
+    experience: '10+ Years Exp',
+    image: '/images/doctors/doc-sharma-general.jpg',
+    rating: 4.8,
+    reviewsCount: 310,
+    days: 'Mon, Wed, Fri · 09:00 AM – 04:00 PM',
+    room: 'OPD 103',
+    badge: 'Family Physician',
+    bio: 'Comprehensive family medicine across multiple generations, primary wellness, and preventive care.',
+    specializations: ['Family Health', 'Preventive Screenings', 'Viral Care', 'Wellness Counseling'],
+  },
+  {
+    id: '3',
     name: 'Dr. Rajesh Menon',
     degree: 'MBBS, MD (Internal Medicine)',
-    department: 'Internal Medicine & Geriatrics',
+    department: 'General & Internal Medicine',
     experienceYears: 16,
     experience: '16+ Years Exp',
     image: '/images/doctors/doc-rajesh-internal.jpg',
     rating: 4.9,
     reviewsCount: 510,
     days: 'Tue, Thu, Sat · 09:30 AM – 03:30 PM',
-    room: 'OPD Suite 105',
+    room: 'OPD 104',
     badge: 'Chief Diagnostician',
     bio: 'Over 16 years diagnosing complex multi-system disorders, endocrine imbalances, and senior patient well-being.',
     specializations: ['Geriatric Care', 'Thyroid Health', 'Metabolic Disorders', 'Infectious Diseases'],
   },
   {
-    id: 'doc-meera',
+    id: '5',
+    name: 'Dr. Arjun Pillai',
+    degree: 'MBBS, MD, DM (Cardiology)',
+    department: 'Cardiology & Heart Care',
+    experienceYears: 15,
+    experience: '15+ Years Exp',
+    image: '/images/doctors/doc-priya-cardiology.jpg',
+    rating: 4.9,
+    reviewsCount: 340,
+    days: 'Wed, Fri, Sat · 09:00 AM – 02:30 PM',
+    room: 'OPD 203',
+    badge: 'Senior Cardiologist',
+    bio: 'Interventional cardiology, cardiovascular hemodynamics, heart failure management, and outpatient cardiac rehab.',
+    specializations: ['Heart Failure', 'Ambulatory BP', 'Treadmill Stress Testing', 'Risk Stratification'],
+  },
+  {
+    id: '6',
     name: 'Dr. Meera Krishnan',
     degree: 'MS (Orthopedics), MCh (Joints)',
     department: 'Orthopedics & Joint Care',
-    experienceYears: 10,
-    experience: '10+ Years Exp',
+    experienceYears: 11,
+    experience: '11+ Years Exp',
     image: '/images/doctors/doc-meera-ortho.jpg',
     rating: 4.8,
     reviewsCount: 290,
-    days: 'Mon, Wed, Thu · 11:00 AM – 05:00 PM',
-    room: 'Ortho Suite 301',
+    days: 'Mon, Wed, Thu, Fri · 11:00 AM – 05:00 PM',
+    room: 'OPD 202',
     badge: 'Orthopedic Surgeon',
     bio: 'Restoring active, pain-free mobility through minimally invasive joint arthroscopy and personalized bone rehabilitation.',
     specializations: ['Joint Mobility', 'Sports Injury', 'Spine Rehabilitation', 'Fracture Healing'],
   },
   {
-    id: 'doc-david',
-    name: 'Dr. David Chen',
-    degree: 'MD, DM (Neurology)',
-    department: 'Neurology & Neurosciences',
+    id: '7',
+    name: 'Dr. Vikram Singh',
+    degree: 'MBBS, MS (Orthopedics), DNB',
+    department: 'Orthopedics & Joint Care',
     experienceYears: 13,
     experience: '13+ Years Exp',
-    image: '/images/doctors/doc-david-neuro.jpg',
+    image: '/images/doctors/doc-meera-ortho.jpg',
     rating: 4.9,
-    reviewsCount: 340,
-    days: 'Mon, Tue, Thu · 10:00 AM – 04:00 PM',
-    room: 'Neuro Suite 210',
-    badge: 'Consultant Neurologist',
-    bio: 'Comprehensive neurological assessment utilizing modern EEG, EMG, headache management, and stroke prevention.',
-    specializations: ['Migraine Solutions', 'Stroke Prevention', 'Epilepsy Clinic', 'Neuropathy'],
+    reviewsCount: 320,
+    days: 'Tue, Thu, Sat · 09:00 AM – 03:00 PM',
+    room: 'OPD 204',
+    badge: 'Sports Medicine Specialist',
+    bio: 'Athletic rehabilitation, tendon healing, fracture management, and ergonomic postural corrections.',
+    specializations: ['Rotator Cuff Care', 'Repetitive Strain', 'Foot & Ankle', 'Spine Consultations'],
   },
   {
-    id: 'doc-jenkins',
-    name: 'Dr. Sarah Jenkins',
-    degree: 'MBBS, DNB, FAAP (Pediatrics)',
-    department: 'Pediatrics & Child Wellness',
-    experienceYears: 11,
-    experience: '11+ Years Exp',
-    image: '/images/doctors/doc-jenkins-pediatrics.jpg',
-    rating: 5.0,
-    reviewsCount: 460,
-    days: 'Mon – Fri · 09:00 AM – 02:00 PM',
-    room: 'Pediatric Wing 108',
-    badge: 'Chief Pediatrician',
-    bio: 'Gentle, friendly child specialist fostering a reassuring environment for infants, children, and their parents.',
-    specializations: ['Newborn Screening', 'Child Vaccinations', 'Growth Milestones', 'Pediatric Asthma'],
+    id: '8',
+    name: 'Dr. Lisa Thomas',
+    degree: 'BDS, MDS (Endodontics)',
+    department: 'Dental & Oral Health',
+    experienceYears: 10,
+    experience: '10+ Years Exp',
+    image: '/images/doctors/doc-sharma-general.jpg',
+    rating: 4.9,
+    reviewsCount: 260,
+    days: 'Mon, Tue, Wed, Fri · 09:00 AM – 04:30 PM',
+    room: 'OPD 201',
+    badge: 'Dental Surgeon',
+    bio: 'Painless single-sitting root canals, esthetic tooth restorations, ceramic crowns, and preventive dental care.',
+    specializations: ['Painless Root Canals', 'Ceramic Crowns', 'Dental Cleanings', 'Cavity Prevention'],
   },
   {
-    id: 'doc-bennett',
-    name: 'Dr. A. Bennett',
-    degree: 'MD (Dermatology & Venereology)',
-    department: 'Dermatology & Aesthetics',
-    experienceYears: 15,
-    experience: '15+ Years Exp',
-    image: '/images/doctors/doc-bennett-derma.jpg',
-    rating: 4.9,
-    reviewsCount: 395,
-    days: 'Tue, Wed, Fri · 01:00 PM – 06:00 PM',
-    room: 'Derma Suite 202',
-    badge: 'Senior Dermatologist',
-    bio: 'Advanced clinical dermatology resolving chronic allergies, eczema, acne, and providing evidence-based skin therapies.',
-    specializations: ['Clinical Skincare', 'Eczema & Psoriasis', 'Laser Therapy', 'Allergy Diagnostics'],
+    id: '9',
+    name: 'Dr. Arjun Sharma',
+    degree: 'BDS, MDS (Orthodontics)',
+    department: 'Dental & Oral Health',
+    experienceYears: 14,
+    experience: '14+ Years Exp',
+    image: '/images/doctors/doc-rajesh-internal.jpg',
+    rating: 4.8,
+    reviewsCount: 215,
+    days: 'Tue, Thu, Sat · 10:00 AM – 04:00 PM',
+    room: 'OPD 205',
+    badge: 'Orthodontist',
+    bio: 'Orthodontics specialist providing clear aligners, ceramic braces, and pediatric smile guidance.',
+    specializations: ['Clear Aligners', 'Ceramic Braces', 'Bite Correction', 'TMJ Discomfort'],
   },
 ]
 
@@ -142,14 +177,51 @@ interface TrustedDoctorsArcProps {
 }
 
 export default function TrustedDoctorsArc({ signedIn = false }: TrustedDoctorsArcProps) {
-  // Center card initially selected (index 3 out of 7)
-  const [activeIndex, setActiveIndex] = useState<number>(3)
+  const [doctorsList, setDoctorsList] = useState<TrustedDoctor[]>(TRUSTED_DOCTORS)
+  // Center card initially selected
+  const [activeIndex, setActiveIndex] = useState<number>(() => Math.floor(TRUSTED_DOCTORS.length / 2))
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
   const [windowWidth, setWindowWidth] = useState<number>(
     typeof window !== 'undefined' ? window.innerWidth : 1200
   )
   const bookBaseUrl = signedIn ? '/patient/book' : '/patient/login?next=%2Fpatient%2Fbook'
   const arcStageRef = useRef<HTMLDivElement>(null)
+
+  // Fetch doctors dynamically from database
+  useEffect(() => {
+    let mounted = true
+    getDoctors()
+      .then((res) => {
+        if (!mounted || !res.data || res.data.length === 0) return
+        const mapped: TrustedDoctor[] = res.data.map((dbDoc: Doctor) => {
+          const unified = mapDbDoctorToUnified(dbDoc)
+          return {
+            id: String(dbDoc.id),
+            name: dbDoc.name,
+            degree: unified.degree,
+            department: dbDoc.department?.name || unified.departmentName,
+            experienceYears: unified.experienceYears,
+            experience: unified.experience,
+            image: unified.image,
+            rating: unified.rating,
+            reviewsCount: unified.reviewsCount,
+            days: unified.daysSummary,
+            room: dbDoc.room_number ? (dbDoc.room_number.startsWith('OPD') ? dbDoc.room_number : `OPD Suite ${dbDoc.room_number}`) : unified.room,
+            badge: unified.badge,
+            bio: unified.bio,
+            specializations: unified.specializations,
+          }
+        })
+        if (mapped.length > 0) {
+          setDoctorsList(mapped)
+          setActiveIndex((prev) => (prev < mapped.length ? prev : Math.floor(mapped.length / 2)))
+        }
+      })
+      .catch(() => {})
+    return () => {
+      mounted = false
+    }
+  }, [])
 
   // Track responsive screen width for optimal 3D perspective & spacing
   useEffect(() => {
@@ -158,15 +230,15 @@ export default function TrustedDoctorsArc({ signedIn = false }: TrustedDoctorsAr
     return () => window.removeEventListener('resize', handleResize)
   }, [])
 
-  const activeDoc = TRUSTED_DOCTORS[activeIndex]
+  const activeDoc = doctorsList[activeIndex] || doctorsList[0] || TRUSTED_DOCTORS[0]
 
   const handlePrev = useCallback(() => {
-    setActiveIndex((prev) => (prev > 0 ? prev - 1 : TRUSTED_DOCTORS.length - 1))
-  }, [])
+    setActiveIndex((prev) => (prev > 0 ? prev - 1 : doctorsList.length - 1))
+  }, [doctorsList.length])
 
   const handleNext = useCallback(() => {
-    setActiveIndex((prev) => (prev < TRUSTED_DOCTORS.length - 1 ? prev + 1 : 0))
-  }, [])
+    setActiveIndex((prev) => (prev < doctorsList.length - 1 ? prev + 1 : 0))
+  }, [doctorsList.length])
 
   // Keyboard navigation when stage or page is interacted with
   useEffect(() => {
@@ -297,7 +369,7 @@ export default function TrustedDoctorsArc({ signedIn = false }: TrustedDoctorsAr
           {/* The 3D Arc Track */}
           <div className="tda-arc-stage" ref={arcStageRef} role="region" aria-roledescription="carousel">
             <div className="tda-cards-row">
-              {TRUSTED_DOCTORS.map((doc, idx) => {
+              {doctorsList.map((doc, idx) => {
                 const offset = idx - activeIndex
                 const absOffset = Math.abs(offset)
                 const isActive = idx === activeIndex
@@ -426,7 +498,7 @@ export default function TrustedDoctorsArc({ signedIn = false }: TrustedDoctorsAr
 
           {/* Dots Indicator for Mobile & Easy Scanning */}
           <div className="tda-dots-row">
-            {TRUSTED_DOCTORS.map((doc, idx) => (
+            {doctorsList.map((doc, idx) => (
               <button
                 key={doc.id}
                 type="button"
@@ -521,7 +593,7 @@ export default function TrustedDoctorsArc({ signedIn = false }: TrustedDoctorsAr
               )}`}
               className="tda-spotlight-book-btn"
             >
-              <span>Book with {activeDoc.name.split(' ')[1] || activeDoc.name}</span>
+              <span>Book with {activeDoc.name}</span>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                 <path d="M5 12h14M12 5l7 7-7 7" />
               </svg>

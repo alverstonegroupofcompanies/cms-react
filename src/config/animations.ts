@@ -33,34 +33,34 @@ export const ANIMATION_CONFIG = {
   // Master toggle: set to false to completely disable animations
   enabled: true,
 
-  // Snappy, modern durations in seconds (no sluggish or delayed feel)
+  // Responsive, pleasant durations in seconds (light & graceful)
   duration: {
-    fast: 0.38,
-    normal: 0.52,
-    slow: 0.72,
+    fast: 0.32,
+    normal: 0.48,
+    slow: 0.64,
   },
 
-  // Travel distances in pixels (subtle, non-jarring movements)
+  // Elegant, subtle travel distances (no jarring or excessive movement)
   distance: {
-    sm: 14,
-    md: 24,
-    lg: 38,
+    sm: 10,
+    md: 16,
+    lg: 24,
   },
 
-  // Fluid high-friction easing curve: fast responsive start, soft landing
-  ease: 'power3.out',
+  // Silky smooth easing curve: natural deceleration and soft settling
+  ease: 'power2.out',
 
-  // Viewport trigger threshold: triggers right as the element enters comfortable view
-  start: 'top 78%',
+  // Viewport trigger threshold: starts comfortably as the element enters view, eliminating delay/lag
+  start: 'top 86%',
 
   // Play once when scrolled into view without repeating
   toggleActions: 'play none none none',
 
-  // Stagger delays for card grids
+  // Subtle stagger intervals for card grids
   stagger: {
-    fast: 0.04,
-    normal: 0.06,
-    slow: 0.1,
+    fast: 0.03,
+    normal: 0.05,
+    slow: 0.08,
   },
 } as const
 

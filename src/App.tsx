@@ -5,6 +5,7 @@ import Home from './pages/Home'
 import StaffLogin from './pages/StaffLogin'
 import PatientLanding from './pages/patient/Landing'
 import PatientAbout from './pages/patient/About'
+import PrivacyPolicy from './pages/patient/PrivacyPolicy'
 import SpecialtyPage from './pages/patient/SpecialtyPage'
 import DoctorsDirectory from './pages/patient/Doctors'
 import DoctorProfile from './pages/patient/DoctorProfile'
@@ -55,6 +56,8 @@ function App() {
           <Route path="/patient" element={<PatientLanding />} />
           <Route path="/about" element={<PatientAbout />} />
           <Route path="/patient/about" element={<PatientAbout />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/privacy" element={<PrivacyPolicy />} />
           <Route path="/specialties" element={<SpecialtyPage />} />
           <Route path="/specialties/:slug" element={<SpecialtyPage />} />
           <Route path="/patient/specialties" element={<SpecialtyPage />} />

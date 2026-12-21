@@ -17,25 +17,18 @@ const SCENES: SceneData[] = [
     stepNumber: '01',
     title: 'Hospital Campus',
     image: '/images/walkthrough/01-building.jpg',
-    alt: 'Alverstone Medcity Hospital Exterior Architecture',
-  },
-  {
-    id: 'entrance',
-    stepNumber: '02',
-    title: 'Main Entrance',
-    image: '/images/walkthrough/02-entrance.jpg',
-    alt: 'Grand Glass Entrance Doors of Alverstone Medcity',
+    alt: 'Hospital Campus Exterior Architecture',
   },
   {
     id: 'atrium',
-    stepNumber: '03',
+    stepNumber: '02',
     title: 'Lobby & Atrium',
     image: '/images/walkthrough/03-atrium.jpg',
     alt: 'Grand Interior Atrium and Waiting Lobby',
   },
   {
     id: 'reception',
-    stepNumber: '04',
+    stepNumber: '03',
     title: 'Reception Desk',
     image: '/images/walkthrough/04-reception.jpg',
     alt: 'Friendly Clinic Receptionist at Check-in Desk',
@@ -103,6 +96,9 @@ export default function BuildingToReceptionWalkthrough({
     window.addEventListener('scroll', handleScroll, { passive: true })
     window.addEventListener('resize', handleScroll, { passive: true })
     handleScroll()
+    // Instantly sync initial progress so there is zero startup lag or pop
+    currentProgressRef.current = targetProgressRef.current
+    setProgress(targetProgressRef.current)
 
     return () => {
       window.removeEventListener('scroll', handleScroll)
@@ -139,10 +135,10 @@ export default function BuildingToReceptionWalkthrough({
         }
       }
 
-      // Smooth lerp (friction = 0.14)
+      // Responsive lerp (friction = 0.24 for instant, silky responsiveness without lag)
       const diff = targetProgressRef.current - currentProgressRef.current
       if (Math.abs(diff) > 0.0004) {
-        currentProgressRef.current += diff * 0.14
+        currentProgressRef.current += diff * 0.24
       } else {
         currentProgressRef.current = targetProgressRef.current
       }
@@ -152,9 +148,8 @@ export default function BuildingToReceptionWalkthrough({
 
       // Map progress to active scene index for HUD
       let idx = 0
-      if (p >= 0.75) idx = 3
-      else if (p >= 0.48) idx = 2
-      else if (p >= 0.22) idx = 1
+      if (p >= 0.68) idx = 2
+      else if (p >= 0.32) idx = 1
       else idx = 0
 
       setActiveScene((prev) => (prev !== idx ? idx : prev))
@@ -183,7 +178,7 @@ export default function BuildingToReceptionWalkthrough({
     const currentAbsoluteTop = window.scrollY + rect.top - headerH
 
     // Target waypoint offsets
-    const offsets = [0, 0.32, 0.62, 0.95]
+    const offsets = [0, 0.48, 0.95]
     const targetScrollY = Math.max(0, currentAbsoluteTop + scrollTravel * offsets[index])
 
     window.scrollTo({
@@ -219,55 +214,40 @@ export default function BuildingToReceptionWalkthrough({
     let scale = 1
 
     if (index === 0) {
-      // Scene 1: Campus Exterior (0.00 to 0.30) — starts at 1.00 scale so roof/top is never cropped
-      if (p <= 0.2) {
+      // Scene 1: Campus Exterior (0.00 to 0.42) — starts at 1.00 scale so roof/top is never cropped
+      if (p <= 0.28) {
         opacity = 1
-      } else if (p <= 0.32) {
-        opacity = Math.max(0, 1 - (p - 0.2) / 0.12)
+      } else if (p <= 0.44) {
+        opacity = Math.max(0, 1 - (p - 0.28) / 0.16)
       } else {
         opacity = 0
       }
-      scale = 1 + p * 0.28
+      scale = 1 + p * 0.22
     } else if (index === 1) {
-      // Scene 2: Grand Glass Entrance (0.20 to 0.58)
-      if (p < 0.2) {
+      // Scene 2: Lobby & Atrium (0.28 to 0.78)
+      if (p < 0.28) {
         opacity = 0
-      } else if (p <= 0.28) {
-        opacity = (p - 0.2) / 0.08
-      } else if (p <= 0.48) {
+      } else if (p <= 0.40) {
+        opacity = (p - 0.28) / 0.12
+      } else if (p <= 0.65) {
         opacity = 1
-      } else if (p <= 0.58) {
-        opacity = Math.max(0, 1 - (p - 0.48) / 0.1)
+      } else if (p <= 0.78) {
+        opacity = Math.max(0, 1 - (p - 0.65) / 0.13)
       } else {
         opacity = 0
       }
-      const localP = Math.max(0, Math.min(1, (p - 0.2) / 0.38))
-      scale = 1 + localP * 0.18
+      const localP = Math.max(0, Math.min(1, (p - 0.28) / 0.50))
+      scale = 1 + localP * 0.15
     } else if (index === 2) {
-      // Scene 3: Atrium & Live Queue Screens (0.48 to 0.84)
-      if (p < 0.48) {
+      // Scene 3: Reception Desk & Check-in (0.65 to 1.00)
+      if (p < 0.65) {
         opacity = 0
-      } else if (p <= 0.56) {
-        opacity = (p - 0.48) / 0.08
-      } else if (p <= 0.74) {
-        opacity = 1
-      } else if (p <= 0.84) {
-        opacity = Math.max(0, 1 - (p - 0.74) / 0.1)
-      } else {
-        opacity = 0
-      }
-      const localP = Math.max(0, Math.min(1, (p - 0.48) / 0.36))
-      scale = 1 + localP * 0.16
-    } else if (index === 3) {
-      // Scene 4: Reception Desk & Check-in (0.74 to 1.00)
-      if (p < 0.74) {
-        opacity = 0
-      } else if (p <= 0.82) {
-        opacity = (p - 0.74) / 0.08
+      } else if (p <= 0.78) {
+        opacity = (p - 0.65) / 0.13
       } else {
         opacity = 1
       }
-      const localP = Math.max(0, Math.min(1, (p - 0.74) / 0.26))
+      const localP = Math.max(0, Math.min(1, (p - 0.65) / 0.35))
       scale = 1 + localP * 0.08
     }
 
@@ -281,8 +261,8 @@ export default function BuildingToReceptionWalkthrough({
 
   // Shimmer opacity calculation (flashes subtly when entering glass doors)
   const shimmerOpacity =
-    progress >= 0.38 && progress <= 0.52
-      ? Math.sin(((progress - 0.38) / 0.14) * Math.PI) * 0.6
+    progress >= 0.28 && progress <= 0.42
+      ? Math.sin(((progress - 0.28) / 0.14) * Math.PI) * 0.4
       : 0
 
   const activeSceneData = SCENES[activeScene]
@@ -377,7 +357,7 @@ export default function BuildingToReceptionWalkthrough({
               <div className="btr-console-bar" key={activeSceneData.id}>
                 {/* Left: Step Tag & Clean Minimal Title */}
                 <div className="btr-console-identity">
-                  <span className="btr-step-label" data-step={activeScene}>{activeSceneData.stepNumber} / 04</span>
+                  <span className="btr-step-label" data-step={activeScene}>{activeSceneData.stepNumber} / {String(SCENES.length).padStart(2, '0')}</span>
                   <h3 className="btr-console-title">{activeSceneData.title}</h3>
                 </div>
 
@@ -411,7 +391,7 @@ export default function BuildingToReceptionWalkthrough({
                     <button
                       type="button"
                       className="btr-arrow-btn"
-                      disabled={activeScene === 3}
+                      disabled={activeScene === SCENES.length - 1}
                       onClick={() => goToScene(activeScene + 1)}
                       aria-label="Next step"
                       title="Next step"

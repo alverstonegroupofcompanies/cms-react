@@ -57,64 +57,46 @@ export default function Reveal({
       const el = containerRef.current
       if (!el || !ANIMATION_CONFIG.enabled) return
 
+      // Synchronous reduced-motion check to prevent any frame delay
+      const isReduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      if (isReduced) return
+
       const targets = stagger > 0 && el.children.length > 0 ? Array.from(el.children) : el
-      const effDist = distance ?? ANIMATION_CONFIG.distance.md
+      const effDist = distance ?? ANIMATION_CONFIG.distance.sm
       const effDuration = duration ?? ANIMATION_CONFIG.duration.normal
       const effStart = start ?? ANIMATION_CONFIG.start
 
-      const mm = gsap.matchMedia()
+      let xOffset = 0
+      let yOffset = 0
 
-      mm.add(
+      if (direction === 'up') yOffset = effDist
+      else if (direction === 'down') yOffset = -effDist
+      else if (direction === 'left') xOffset = -effDist
+      else if (direction === 'right') xOffset = effDist
+
+      // Use fromTo with immediate synchronous layout init to eliminate FOUC / initial flicker
+      gsap.fromTo(
+        targets,
         {
-          isReduced: '(prefers-reduced-motion: reduce)',
-          isNormal: '(prefers-reduced-motion: no-preference)',
+          opacity: 0,
+          x: xOffset,
+          y: yOffset,
         },
-        (context) => {
-          const { isReduced } = context.conditions as { isReduced: boolean }
-
-          if (isReduced) {
-            gsap.from(targets, {
-              opacity: 0,
-              duration: effDuration,
-              delay,
-              stagger: stagger > 0 ? stagger : 0,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: el,
-                start: effStart,
-                toggleActions: ANIMATION_CONFIG.toggleActions,
-                once,
-                invalidateOnRefresh: true,
-              },
-            })
-            return
-          }
-
-          let xOffset = 0
-          let yOffset = 0
-
-          if (direction === 'up') yOffset = effDist
-          else if (direction === 'down') yOffset = -effDist
-          else if (direction === 'left') xOffset = -effDist
-          else if (direction === 'right') xOffset = effDist
-
-          gsap.from(targets, {
-            opacity: 0,
-            x: xOffset,
-            y: yOffset,
-            duration: effDuration,
-            delay,
-            stagger: stagger > 0 ? stagger : 0,
-            ease: ANIMATION_CONFIG.ease,
-            clearProps: 'transform,opacity',
-            scrollTrigger: {
-              trigger: el,
-              start: effStart,
-              toggleActions: ANIMATION_CONFIG.toggleActions,
-              once,
-              invalidateOnRefresh: true,
-            },
-          })
+        {
+          opacity: 1,
+          x: 0,
+          y: 0,
+          duration: effDuration,
+          delay: Math.min(delay, 0.1),
+          stagger: stagger > 0 ? stagger : 0,
+          ease: ANIMATION_CONFIG.ease,
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: el,
+            start: effStart,
+            toggleActions: ANIMATION_CONFIG.toggleActions,
+            once,
+          },
         }
       )
     },

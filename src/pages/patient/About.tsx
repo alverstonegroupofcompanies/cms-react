@@ -27,7 +27,7 @@ const GALLERY = [
   { src: '/images/roles/receptionist.jpg', alt: 'Welcoming Reception & Helpdesk', span: 'wide' as const },
   { src: '/images/patient-banner-book.jpg', alt: 'Doctor Consultation Desk', span: 'normal' as const },
   { src: '/images/patient-footer-interior.jpg', alt: 'Calm Clinic Hallways', span: 'normal' as const },
-  { src: '/images/patient-site-banner.jpg', alt: 'Chandanathope Medical Campus', span: 'wide' as const },
+  { src: '/images/campus-overview.jpg', alt: 'Chandanathope Medical Campus', span: 'wide' as const },
 ]
 
 export default function PatientAbout() {
