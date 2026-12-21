@@ -102,8 +102,8 @@ export const resetPasswordWithOtp = (
     password,
     password_confirmation,
   })
-export const staffLogin = (email: string, password: string) =>
-  api.post('/auth/login', { email, password })
+export const staffLogin = (email: string, password: string, role?: string) =>
+  api.post('/auth/login', { email, password, ...(role ? { role } : {}) })
 export const getMe = () => api.get('/auth/me')
 export const logout = () => api.post('/auth/logout')
 export const devLogin = (role: 'admin' | 'doctor' | 'receptionist' | 'pharmacy' | 'lab' | 'patient') =>

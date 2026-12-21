@@ -50,7 +50,7 @@ export default function StaffLogin({ role, redirect, title }: Props) {
     setLoading(true)
     setError('')
     try {
-      const { data } = await staffLogin(email, password)
+      const { data } = await staffLogin(email, password, role)
       if (data.user.role !== role) {
         setError(`This login is for ${role} staff only.`)
         setLoading(false)
